@@ -56,6 +56,11 @@ def storey_pi0(
     from scipy.interpolate import UnivariateSpline
 
     pvals = np.asarray(pvals)
+    if len(pvals) < 100:
+        warnings.warn(
+            "storey_pi0: Fewer than 100 p-values" \
+            " may lead to unreliable pi0 estimates.",
+        )
     if not bagging or len(pvals) <= sample_size:
         sample_size = len(pvals)
         n_repeats = 1
